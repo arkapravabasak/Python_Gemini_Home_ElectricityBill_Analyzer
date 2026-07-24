@@ -18,12 +18,34 @@ GEMINI_MODEL_NAME = "gemini-2.5-flash"
 TOKEN_PATH = "credentials/token.json"
 CLIENT_SECRET_PATH = "credentials/google_user_client_secret.json"
 
+# ============================================
+# GOOGLE DRIVE CONFIGURATION
+# ============================================
+
+DRIVE_FOLDER_NAME = "BillPDFs"
+DRIVE_FOLDER_ID = "1QPDkWXeIj5PjM_9v4QSpufGaV0jBOEav"
+
 # =====================================
 # GOOGLE SHEETS CONFIGURATION
 # =====================================
 
 SPREADSHEET_NAME = "Home Electricity Bill Analyzer - Python"
 BILLS_WORKSHEET = "BillData"
+SPREADSHEET_FOLDER_ID = ""
+SHEET_COLUMNS = [
+    "FileName",
+    "BillNo",
+    "ConsumerNo",
+    "Apartment",
+    "BillYear",
+    "BillMonth",
+    "BillDate",
+    "DueDate",
+    "Units",
+    "Amount",
+    "DriveFileID",
+    "Status"
+]
 
 # =====================================
 # LOCAL FOLDERS

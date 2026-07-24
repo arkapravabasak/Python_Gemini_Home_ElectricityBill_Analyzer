@@ -203,3 +203,49 @@ class GmailService:
 
         #return None
         return file_path
+    
+    ###########################################################################
+    # Mark Email as Read
+    ###########################################################################
+
+    def mark_email_as_read(
+        self,
+        message_id
+    ):
+
+        print()
+        print("===================================================")
+        print("MARK EMAIL AS READ")
+        print("===================================================")
+
+        try:
+
+            self.service.users().messages().modify(
+
+                userId="me",
+
+                id=message_id,
+
+                body={
+
+                    "removeLabelIds": [
+
+                        "UNREAD"
+
+                    ]
+
+                }
+
+            ).execute()
+
+            print("[GMAIL] Email marked as read.")
+
+            return True
+
+        except Exception as ex:
+
+            print("[GMAIL] Failed to mark email as read.")
+
+            print(str(ex))
+
+            return False
